@@ -1,0 +1,133 @@
+:root {
+  --fondo: #f5f7fb;
+  --tarjeta: #ffffff;
+  --texto: #1f2937;
+  --texto-secundario: #4b5563;
+  --borde: #cbd5e1;
+  --primario: #0f766e;
+  --primario-hover: #115e59;
+  --error: #b91c1c;
+  --ok: #15803d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, #eef2ff 0%, var(--fondo) 100%);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+.contenedor {
+  width: min(680px, 92%);
+  margin: 3rem auto;
+  background: var(--tarjeta);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+}
+
+h1 {
+  margin-top: 0;
+  color: #0b4f82;
+}
+
+.campo-grupo {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 0.7rem 0.75rem;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+input.invalido {
+  border-color: var(--error);
+  background: #fef2f2;
+}
+
+input.valido {
+  border-color: var(--ok);
+  background: #f0fdf4;
+}
+
+.msg-error {
+  display: block;
+  min-height: 1.2rem;
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--error);
+  visibility: hidden;
+}
+
+.msg-error.visible {
+  visibility: visible;
+}
+
+button[type="submit"] {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: var(--primario);
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  background: var(--primario-hover);
+}
+
+#mensaje-exito {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #86efac;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.oculto {
+  display: none;
+}
+
+.visible {
+  display: block;
+}
+
+#fortaleza {
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .contenedor {
+    margin: 1rem auto;
+    padding: 1rem;
+  }
+}
